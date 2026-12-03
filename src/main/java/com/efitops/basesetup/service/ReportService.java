@@ -28,6 +28,21 @@ public interface ReportService {
 
 	Map<String, Object> getSubContractingGrnForInwardInspectionReport(String asOnDate) throws ApplicationException;
 
+	Map<String, Object> getPendingInternalIndentToBeIssuedReport(String fromDate, String toDate)
+			throws ApplicationException;
+
+	Map<String, Object> getscbillreport(String fromDate, String toDate, Long plant, Long orgId)
+			throws ApplicationException;
+
+	Map<String, Object> getBomReport(String asondt) throws ApplicationException;
+
+	Map<String, Object> getRateContractReport(String frdt, String todt) throws ApplicationException;
+
+	Map<String, Object> getSubContractingGrnReport(String frdt, String todt, String locid, String plantid)
+			throws ApplicationException;
+
+	
+
 	
 	
 	

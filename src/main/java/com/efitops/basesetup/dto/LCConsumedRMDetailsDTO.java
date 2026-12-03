@@ -1,0 +1,27 @@
+package com.efitops.basesetup.dto;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+import javax.persistence.Column;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+
+import com.efitops.basesetup.entity.ItemMasterVO;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class LCConsumedRMDetailsDTO {
+	
+	private Long item;
+	
+	private BigDecimal consumedQty;
+	
+	
+
+}

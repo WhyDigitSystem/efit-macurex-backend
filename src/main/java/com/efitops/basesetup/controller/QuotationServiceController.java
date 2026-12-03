@@ -92,7 +92,8 @@ public class QuotationServiceController extends BaseController {
 
 		} catch (Exception e) {
 
-			LOGGER.error(UserConstants.ERROR_MSG_METHOD_NAME, methodName, e.getMessage());
+//			LOGGER.error(UserConstants.ERROR_MSG_METHOD_NAME, methodName, e.getMessage());
+			LOGGER.error("Error while retrieving quotation information", e);
 
 			responseDTO = createServiceResponseError(responseObjectsMap, "Quotation information retrieval failed",
 					e.getMessage());

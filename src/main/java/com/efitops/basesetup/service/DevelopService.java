@@ -69,7 +69,7 @@ public interface DevelopService {
 
 	List<EnquiryResponseDTO> getEnquiryByOrgId(Long orgId, Long branchId) throws ApplicationException;
 
-//	Map<String, Object> uploadEnquiryAttachment(Long enquiryId, MultipartFile file) throws ApplicationException;
+// Map<String, Object> uploadEnquiryAttachment(Long enquiryId, MultipartFile file) throws ApplicationException;
 //
 //	ResponseEntity<byte[]> viewEnquiryAttachment(Long attachmentId) throws ApplicationException;
 
@@ -260,7 +260,7 @@ public interface DevelopService {
 	List<EightDisciplineEntryResponseDTO> getEightDisciplineEntryByOrgId(Long orgId) throws ApplicationException;
 
 	String getEightDisciplineEntryDocId(Long orgId, String financialYear) throws ApplicationException;
-
+	
 	Map<String, Object> getComplaintNoDropDownForEightDiscipline(Long orgId) throws ApplicationException;
 
 	Map<String, Object> getRootCauseNoDropDownForEightDiscipline(Long orgId, Long complaintNo)
@@ -365,7 +365,8 @@ public interface DevelopService {
 
 	String getPurchaseOrderAmendmentDocId(Long orgId, String financialYear);
 
-	ResponseEntity<byte[]> viewPurchaseOrderAmendmentFile(HttpServletRequest request) throws IOException;
+	ResponseEntity<byte[]> viewPurchaseOrderAmendmentFile(HttpServletRequest request) throws 
+	IOException;
 
 	String getPurchaseContractAmendmentDocId(Long orgId, String financialYear);
 
@@ -376,10 +377,10 @@ public interface DevelopService {
 	ResponseEntity<byte[]> viewEnquiryFile(HttpServletRequest request) throws IOException;
 
 	
-
 	Map<String, Object> getChallanNoForGateOutwardEntry(Long customer, String breakdown, Long branch, Long orgId)
 			throws ApplicationException;
 
+	
 //	Map<String, Object> createUpdateSalesOrderAmendment(SalesOrderAmendmentDTO salesOrderAmendmentDTO)
 //			throws ApplicationException;
 

@@ -85,6 +85,32 @@ public interface BomRepo extends JpaRepository<BomVO, Long>{
 //	        @Param("orgId") Long orgId,
 //	        @Param("branch") String branch);
 	
+	
+	@Query(value = """
+		    SELECT
+		        a.bomid,
+		        a.docid,
+		        DATE_FORMAT(a.docdate, '%d-%m-%Y') AS wef,
+		        NULL AS bomtype,
+		        a.producttype AS itemtype,
+		        i.item_code AS fgitm,
+		        i.item_description AS itemdesc,
+		        a.revision AS revno,
+		        b.itemcode AS rmitm,
+		        b.itemdesc AS rmdesc,
+		        b.itemtype AS typeofitem,
+		        b.uom,
+		        b.qty
+		    FROM bom a, item i, bomdetails b
+		    WHERE a.cancel = b'0'
+		      AND a.productcode = i.item_code
+		      AND a.docdate <= :asondt
+		      AND a.bomid = b.bomid
+		    ORDER BY 2, 5, 9
+		    """, nativeQuery = true)
+		List<Object[]> getBomReport(
+		        @Param("asondt") String asondt);
+	
 }
 
 

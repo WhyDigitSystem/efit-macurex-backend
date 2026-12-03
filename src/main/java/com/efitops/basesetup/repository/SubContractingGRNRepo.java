@@ -104,7 +104,7 @@ public interface SubContractingGRNRepo extends JpaRepository<SubContractingGRNVO
 	    	        a.doc_date AS grndt,
 	    	        l.location_id AS locid,
 	    	        pm.customer_code AS partyid,
-	    	        i.item_code AS itemid,
+	    	        i.item_code AS itemid0 
 	    	        u.unit_id AS unitid,
 	    	        d.job_order_qty AS ordqty,
 	    	        d.received_qty AS recqty,
@@ -188,5 +188,45 @@ public interface SubContractingGRNRepo extends JpaRepository<SubContractingGRNVO
 	    	    """, nativeQuery = true)
 	    	List<Object[]> getSubContractingGrnForInwardInspectionReport(
 	    	        @Param("asOnDate") String asOnDate);
+	    	
+   
+	   
+	    	                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+	    	// getSubContractingGrnReportgroupwise    	
+	    	
+	    	@Query(value = "SELECT " +
+	    	        "P.code AS plant, " +
+	    	        "SB.contract_no AS GRNNO, " +
+	    	        "DATE_FORMAT(SB.doc_date, '%d-%m-%Y') AS GRNDT, " +
+	    	        "PM.customer_code AS PARTYID, " +
+	    	        "PM.customer_name AS PARTYNAME, " +
+	    	        "I.item_code AS ITEMID, " +
+	    	        "I.item_description AS ITEMDESC, " +
+	    	        "SD.qty_in_primary_unit AS PRIQTY, " +
+	    	        "U.unit_id AS UNITID, " +
+	    	        "L.location_id AS location, " +
+	    	        "SD.job_order_rate AS PURATE, " +
+	    	        "LOV.value_description AS GROUPNAME " +
+	    	        "FROM sub_contracting_grn SB " +
+	    	        "INNER JOIN customer_header PM ON PM.customer_id = SB.vendor " +
+	    	        "INNER JOIN sub_contracting_grn_details SD ON SD.sub_contracting_grn_id = SB.sub_contracting_grn_id " +
+	    	        "INNER JOIN item I ON I.item_id = SD.incoming_item " +
+	    	        "LEFT JOIN unitmaster U ON U.unitmaster_id = SD.primary_unit " +
+	    	        "LEFT JOIN location L ON L.id = SD.location " +
+	    	        "LEFT JOIN branch P ON P.branch_id = SB.branch " +
+	    	        "LEFT JOIN listofvaluesdetails LOV ON LOV.listofvaluesdetails_id = I.item_group " +
+	    	        "WHERE SB.doc_date BETWEEN :FDT AND :TDT " +
+	    	        "AND L.location_id = :LOCID " +
+	    	        "AND P.code = :PLANTID " +
+	    	        "AND COALESCE(SB.cancel, b'0') = b'0' " +
+	    	        "ORDER BY SB.contract_no",
+	    	        nativeQuery = true)
+	    	List<Object[]> getSubContractingGrnReport(
+	    	        @Param("FDT") String fromDate,
+	    	        @Param("TDT") String toDate,
+	    	        @Param("LOCID") String locationId,
+	    	        @Param("PLANTID") String plantId);
+	    	
+	    	
 
 }

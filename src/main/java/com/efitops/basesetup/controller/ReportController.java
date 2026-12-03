@@ -348,5 +348,225 @@ public class ReportController extends BaseController {
 
 	    return ResponseEntity.ok().body(responseDTO);
 	}
+	
+	// getInternalIndentReport
+
+	@GetMapping("/getPendingInternalIndentToBeIssuedReport"
+			+ "")
+	public ResponseEntity<ResponseDTO> getInternalIndentReport(
+	        @RequestParam String fromDate,
+	        @RequestParam String toDate) {
+
+	    String methodName = "getPendingInternalIndentToBeIssuedReport()";
+
+	    LOGGER.debug(CommonConstant.STARTING_METHOD, methodName);
+
+	    Map<String, Object> responseObjectsMap = new HashMap<>();
+	    ResponseDTO responseDTO = null;
+	    String errorMsg = null;
+
+	    try {
+	        responseObjectsMap =
+	                reportService.getPendingInternalIndentToBeIssuedReport(fromDate, toDate);
+
+	        responseDTO = createServiceResponse(responseObjectsMap);
+
+	    } catch (Exception e) {
+	        errorMsg = e.getMessage();
+
+	        LOGGER.error(
+	                UserConstants.ERROR_MSG_METHOD_NAME,
+	                methodName,
+	                errorMsg,
+	                e);
+
+	        responseDTO = createServiceResponseError(
+	                responseObjectsMap,
+	                errorMsg,
+	                errorMsg);
+	    }
+
+	    LOGGER.debug(CommonConstant.ENDING_METHOD, methodName);
+
+	    return ResponseEntity.ok().body(responseDTO);
+	}
+	
+	
+	// getscbillreport
+
+	@GetMapping("/getscbillreport")
+	public ResponseEntity<ResponseDTO> getscbillreport(
+	        @RequestParam String fromDate,
+	        @RequestParam String toDate,
+	        @RequestParam Long plant,
+	        @RequestParam Long orgId) {
+
+	    String methodName = "getscbillreport()";
+	    LOGGER.debug(CommonConstant.STARTING_METHOD, methodName);
+
+	    Map<String, Object> responseObjectsMap = new HashMap<>();
+	    ResponseDTO responseDTO = null;
+	    String errorMsg = null;
+
+	    try {
+	        responseObjectsMap =
+	                reportService.getscbillreport(
+	                        fromDate,
+	                        toDate,
+	                        plant,
+	                        orgId);
+
+	        responseDTO = createServiceResponse(responseObjectsMap);
+
+	    } catch (Exception e) {
+	        errorMsg = e.getMessage();
+
+	        LOGGER.error(
+	                UserConstants.ERROR_MSG_METHOD_NAME,
+	                methodName,
+	                errorMsg,
+	                e);
+
+	        responseDTO = createServiceResponseError(
+	                responseObjectsMap,
+	                errorMsg,
+	                errorMsg);
+	    }
+
+	    LOGGER.debug(CommonConstant.ENDING_METHOD, methodName);
+
+	    return ResponseEntity.ok().body(responseDTO);
+	}
+	
+	
+	// getBomReport
+
+	@GetMapping("/getBomReport")
+	public ResponseEntity<ResponseDTO> getBomReport(
+	        @RequestParam String asondt) {
+
+	    String methodName = "getBomReport()";
+	    LOGGER.debug(CommonConstant.STARTING_METHOD, methodName);
+
+	    Map<String, Object> responseObjectsMap = new HashMap<>();
+	    ResponseDTO responseDTO = null;
+	    String errorMsg = null;
+
+	    try {
+	        responseObjectsMap =
+	                reportService.getBomReport(asondt);
+
+	        responseDTO = createServiceResponse(responseObjectsMap);
+
+	    } catch (Exception e) {
+	        errorMsg = e.getMessage();
+
+	        LOGGER.error(
+	                UserConstants.ERROR_MSG_METHOD_NAME,
+	                methodName,
+	                errorMsg,
+	                e);
+
+	        responseDTO = createServiceResponseError(
+	                responseObjectsMap,
+	                errorMsg,
+	                errorMsg);
+	    }
+
+	    LOGGER.debug(CommonConstant.ENDING_METHOD, methodName);
+
+	    return ResponseEntity.ok().body(responseDTO);
+	}
+	
+	// getRateContractReport
+
+	@GetMapping("/getRateContractReport")
+	public ResponseEntity<ResponseDTO> getRateContractReport(
+	        @RequestParam String frdt,
+	        @RequestParam String todt) {
+
+	    String methodName = "getRateContractReport()";
+	    LOGGER.debug(CommonConstant.STARTING_METHOD, methodName);
+
+	    Map<String, Object> responseObjectsMap = new HashMap<>();
+	    ResponseDTO responseDTO = null;
+	    String errorMsg = null;
+
+	    try {
+	        responseObjectsMap =
+	                reportService.getRateContractReport(frdt, todt);
+
+	        responseDTO = createServiceResponse(responseObjectsMap);
+
+	    } catch (Exception e) {
+	        errorMsg = e.getMessage();
+
+	        LOGGER.error(
+	                UserConstants.ERROR_MSG_METHOD_NAME,
+	                methodName,
+	                errorMsg,
+	                e);
+	        
+
+	        responseDTO = createServiceResponseError(
+	                responseObjectsMap,
+	                errorMsg,
+	                errorMsg);
+	    }
+
+	    LOGGER.debug(CommonConstant.ENDING_METHOD, methodName);
+
+	    return ResponseEntity.ok().body(responseDTO);
+	}
+	
+	
+	// getSubContractingGrnReportgroupwise
+
+	@GetMapping("/getSubContractingGrnReport")
+	public ResponseEntity<ResponseDTO> getSubContractingGrnReport(
+	        @RequestParam String frdt,
+	        @RequestParam String todt,
+	        @RequestParam String locid,
+	        @RequestParam String plantid) {
+
+	    String methodName = "getSubContractingGrnReport()";
+
+	    LOGGER.debug(CommonConstant.STARTING_METHOD, methodName);
+
+	    Map<String, Object> responseObjectsMap = new HashMap<>();
+	    ResponseDTO responseDTO = null;
+	    String errorMsg = null;
+
+	    try {
+
+	        responseObjectsMap =
+	                reportService.getSubContractingGrnReport(
+	                        frdt,
+	                        todt,
+	                        locid,
+	                        plantid);
+
+	        responseDTO = createServiceResponse(responseObjectsMap);
+
+	    } catch (Exception e) {
+
+	        errorMsg = e.getMessage();
+
+	        LOGGER.error(
+	                UserConstants.ERROR_MSG_METHOD_NAME,
+	                methodName,
+	                errorMsg,
+	                e);
+
+	        responseDTO = createServiceResponseError(
+	                responseObjectsMap,
+	                errorMsg,
+	                errorMsg);
+	    }
+
+	    LOGGER.debug(CommonConstant.ENDING_METHOD, methodName);
+
+	    return ResponseEntity.ok().body(responseDTO);
+	}
 
 }

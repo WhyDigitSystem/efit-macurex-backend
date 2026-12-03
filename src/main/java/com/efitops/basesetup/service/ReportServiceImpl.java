@@ -9,10 +9,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.efitops.basesetup.exception.ApplicationException;
+import com.efitops.basesetup.repository.BomRepo;
 import com.efitops.basesetup.repository.CustomerRepo;
 import com.efitops.basesetup.repository.DespatchInstructionRepo;
+import com.efitops.basesetup.repository.InternalIndentRepo;
+import com.efitops.basesetup.repository.SCBillRepo;
 import com.efitops.basesetup.repository.SalesRejectionInvoiceRepo;
 import com.efitops.basesetup.repository.SubContractingGRNRepo;
+import com.efitops.basesetup.repository.SupplierRateContractRepo;
 
 
 
@@ -31,6 +35,19 @@ public class ReportServiceImpl implements ReportService  {
 	
 	@Autowired
 	private SubContractingGRNRepo subContractingGRNRepo;
+	
+	@Autowired
+	private InternalIndentRepo internalIndentRepo;
+	
+	@Autowired
+	private SCBillRepo sCBillRepo;
+	
+	@Autowired
+	private BomRepo bomRepo;
+	
+	@Autowired
+	private SupplierRateContractRepo supplierRateContractRepo;
+
 
 
 
@@ -227,8 +244,135 @@ public Map<String, Object> getSubContractingGrnForInwardInspectionReport(
     return responseObjectsMap;
 }
 
+//getPendingInternalIndentToBeIssuedReport
 
-	
-	
-	
+@Override
+public Map<String, Object> getPendingInternalIndentToBeIssuedReport(
+     String fromDate,
+     String toDate) throws ApplicationException {
+
+ Map<String, Object> responseObjectsMap = new HashMap<>();
+
+ List<Object[]> internalIndentDetails =
+		 internalIndentRepo
+                 .getPendingInternalIndentToBeIssuedReport(fromDate, toDate);
+
+ responseObjectsMap.put(
+         "internalIndentDetails",
+         internalIndentDetails);
+
+ responseObjectsMap.put(
+         "message",
+         "Internal Indent Details Retrieved Successfully");
+
+ return responseObjectsMap;
+}
+
+
+//getscbillreport
+
+@Override
+public Map<String, Object> getscbillreport(
+     String fromDate,
+     String toDate,
+     Long plant,
+     Long orgId) throws ApplicationException {
+
+ Map<String, Object> responseObjectsMap = new HashMap<>();
+
+ List<Object[]> scBillDetails =
+		 sCBillRepo.getscbillreport(
+                 fromDate,
+                 toDate,
+                 plant,
+                 orgId);
+
+ responseObjectsMap.put(
+         "scBillDetails",
+         scBillDetails);
+
+ responseObjectsMap.put(
+         "message",
+         "SC Bill Details Retrieved Successfully");
+
+ return responseObjectsMap;
+}
+
+
+//getBomReport
+
+@Override
+public Map<String, Object> getBomReport(
+     String asondt) throws ApplicationException {
+
+ Map<String, Object> responseObjectsMap = new HashMap<>();
+
+ List<Object[]> bomDetails =
+         bomRepo.getBomReport(asondt);
+
+ responseObjectsMap.put(
+         "bomDetails",
+         bomDetails);
+
+ responseObjectsMap.put(
+         "message",
+         "BOM Details Retrieved Successfully");
+
+ return responseObjectsMap;
+}
+
+//getRateContractReport
+
+@Override
+public Map<String, Object> getRateContractReport(
+     String frdt,
+     String todt) throws ApplicationException {
+
+ Map<String, Object> responseObjectsMap = new HashMap<>();
+
+ List<Object[]> rateContractDetails =
+		 supplierRateContractRepo.getRateContractReport(
+                 frdt,
+                 todt);
+
+ responseObjectsMap.put(
+         "rateContractDetails",
+         rateContractDetails);
+
+ responseObjectsMap.put(
+         "message",
+         "Rate Contract Details Retrieved Successfully");
+
+ return responseObjectsMap;
+}
+
+
+//getSubContractingGrnReportgroupwise
+
+@Override
+public Map<String, Object> getSubContractingGrnReport(
+     String frdt,
+     String todt,
+     String locid,
+     String plantid) throws ApplicationException {
+
+ Map<String, Object> responseObjectsMap = new HashMap<>();
+
+ List<Object[]> subContractingGrnDetails =
+		 subContractingGRNRepo.getSubContractingGrnReport(
+                 frdt,
+                 todt,
+                 locid,
+                 plantid);
+
+ responseObjectsMap.put(
+         "subContractingGrnDetails",
+         subContractingGrnDetails);
+
+ responseObjectsMap.put(
+         "message",
+         "Sub Contracting GRN Details Retrieved Successfully");
+
+ return responseObjectsMap;
+ }
 }

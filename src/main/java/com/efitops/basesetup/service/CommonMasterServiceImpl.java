@@ -4610,32 +4610,45 @@ public class CommonMasterServiceImpl implements CommonMasterService {
 	}
 
 	@Override
-	public List<Map<String, Object>> getPendingDocumentTypeMapping(Long orgId, String branch, String branchCode,
-			String finYear, String finYearIdentifier) {
-		int finyear = Integer.parseInt(finYear.toString());
-		FinancialYearVO financialYearVO = financialYearRepo.findByOrgIdAndFinYear(orgId, finyear);
-		String finYearIden = financialYearVO.getFinYearId();
-		Set<Object[]> pendingDocTypeDetails = documentTypeMappingRepo.getPendingDoctypeMapping(orgId, branch,
-				branchCode, finYear, finYearIden);
-		return getPendingDocType(pendingDocTypeDetails);
+	public List<Map<String, Object>> getPendingDocumentTypeMapping(
+	        Long orgId, String branch, String branchCode,
+	        String finYear, String finYearIdentifier) {
+
+	    int finyear = Integer.parseInt(finYear);
+
+	    FinancialYearVO financialYearVO =
+	            financialYearRepo.findByOrgIdAndFinYear(orgId, finyear);
+
+	    String finYearIden = financialYearVO.getFinYearId();
+
+	    List<Object[]> pendingDocTypeDetails =
+	            documentTypeMappingRepo.getPendingDoctypeMapping(
+	                    orgId, branch, branchCode, finYear, finYearIden);
+
+	    return getPendingDocType(pendingDocTypeDetails);
 	}
+	private List<Map<String, Object>> getPendingDocType(
+	        List<Object[]> pendingDocTypeDetails) {
 
-	private List<Map<String, Object>> getPendingDocType(Set<Object[]> pendingDocTypeDetails) {
-		List<Map<String, Object>> doctypeMappingDetails = new ArrayList<>();
-		for (Object[] sup : pendingDocTypeDetails) {
-			Map<String, Object> doctype = new HashMap<>();
-			doctype.put("screenName", sup[0] != null ? sup[0].toString() : "");
-			doctype.put("screenCode", sup[1] != null ? sup[1].toString() : "");
-			doctype.put("docCode", sup[2] != null ? sup[2].toString() : "");
-			doctype.put("finYear", sup[3] != null ? sup[3].toString() : "");
-			doctype.put("branch", sup[4] != null ? sup[4].toString() : "");
-			doctype.put("branchCode", sup[5] != null ? sup[5].toString() : "");
-			doctype.put("finYearIdentifier", sup[6] != null ? sup[6].toString() : "");
-			doctype.put("prefixField", sup[7] != null ? sup[7].toString() : "");
-			doctypeMappingDetails.add(doctype);
-		}
+	    List<Map<String, Object>> doctypeMappingDetails = new ArrayList<>();
 
-		return doctypeMappingDetails;
+	    for (Object[] sup : pendingDocTypeDetails) {
+
+	        Map<String, Object> doctype = new HashMap<>();
+
+	        doctype.put("screenName", sup[0] != null ? sup[0].toString() : "");
+	        doctype.put("screenCode", sup[1] != null ? sup[1].toString() : "");
+	        doctype.put("docCode", sup[2] != null ? sup[2].toString() : "");
+	        doctype.put("finYear", sup[3] != null ? sup[3].toString() : "");
+	        doctype.put("branch", sup[4] != null ? sup[4].toString() : "");
+	        doctype.put("branchCode", sup[5] != null ? sup[5].toString() : "");
+	        doctype.put("finYearIdentifier", sup[6] != null ? sup[6].toString() : "");
+	        doctype.put("prefixField", sup[7] != null ? sup[7].toString() : "");
+
+	        doctypeMappingDetails.add(doctype);
+	    }
+
+	    return doctypeMappingDetails;
 	}
 
 	// Exchange Rate upload

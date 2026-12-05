@@ -174,11 +174,5 @@ public class SCBillVO {
 		@Embedded
 		private CreatedUpdatedDate commonDate = new CreatedUpdatedDate();
 		
-		
-
-
-
-	 
-	
 
 }

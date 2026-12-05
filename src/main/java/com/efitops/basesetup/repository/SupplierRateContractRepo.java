@@ -124,6 +124,22 @@ public interface SupplierRateContractRepo extends JpaRepository<SupplierRateCont
 	        @Param("branch") Long branch,
 	        @Param("orgId") Long orgId,
 	        @Param("frdt") String frdt,
-	        @Param("todt") String todt
-	);
+	        @Param("todt") String todt);
+	
+	@Query(value = """
+		    SELECT
+		        r.doc_id AS contno,
+		        r.payments_terms AS pterm,
+		        p.customer_name AS partyname,
+		        DATE_FORMAT(r.doc_date, '%d-%m-%Y') AS contdt,
+		        p.customer_code AS partyid
+		    FROM supplier_rate_contract r
+		    INNER JOIN customer_header p
+		        ON r.customer = p.customer_id
+		    WHERE r.doc_date BETWEEN :frdt AND :todt
+		    ORDER BY r.doc_id
+		    """, nativeQuery = true)
+		List<Object[]> getRateContractReport(
+		        @Param("frdt") String frdt,
+		        @Param("todt") String todt);
 }

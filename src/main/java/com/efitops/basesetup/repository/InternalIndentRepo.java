@@ -69,4 +69,48 @@ public interface InternalIndentRepo extends JpaRepository<InternalIndentVO, Long
 			""", nativeQuery = true)
 	List<Object[]> getInternalIndentReport(@Param("fromDate") String fromDate, @Param("toDate") String toDate,
 			@Param("bel") String bel,@Param("branch") Long branch , @Param("orgId") Long orgId);
+	
+	
+	@Query(value = """
+		    SELECT
+		        DM.department_name AS DEPTNAME,
+		        IH.doc_id AS DOCID,
+		        IH.time_of_indent AS INDTIME,
+		        IH.doc_date AS DOCDATE,
+		        IH.prepared_by AS PREBY,
+		        I.item_id AS ITEMID,
+		        I.item_description AS ITEMDESC,
+		        ID.required_qty AS QTY,
+		        COALESCE(ISS.issqty, 0) AS ISSQTY,
+		        NULL AS DELIVERYDATE,
+		        IH.belongs_to AS UNDER
+		    FROM efit_macurex.internal_indent_basic IH
+		    JOIN efit_macurex.internal_indent_details ID
+		        ON ID.internal_indent_basic_id = IH.internal_indent_basic_id
+		    JOIN efit_macurex.department DM
+		        ON DM.departmentid = IH.department
+		    JOIN efit_macurex.item I
+		        ON I.item_id = ID.item
+		    LEFT JOIN (
+		        SELECT
+		            IB.indent_no,
+		            D.item,
+		            SUM(D.qty) AS issqty
+		        FROM efit_macurex.issue_basic IB
+		        JOIN efit_macurex.issue_detail D
+		            ON D.issue_basic_id = IB.issue_basic_id
+		        WHERE IB.cancel = b'0'
+		        GROUP BY IB.indent_no, D.item
+		    ) ISS
+		        ON TRIM(ISS.indent_no) = TRIM(IH.doc_id)
+		        AND ISS.item = ID.item
+		    WHERE IH.cancel = b'0'
+		      AND IH.doc_date BETWEEN :fromDate AND :toDate
+		      AND UPPER(TRIM(IH.belongs_to)) IN ('APPLIANCES', 'BOSCH')
+		      AND ID.required_qty > COALESCE(ISS.issqty, 0)
+		    ORDER BY IH.doc_date, IH.doc_id, I.item_id
+		    """, nativeQuery = true)
+		List<Object[]> getPendingInternalIndentToBeIssuedReport(
+		    @Param("fromDate") String fromDate,
+		    @Param("toDate") String toDate);
 }
